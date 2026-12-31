@@ -80,4 +80,125 @@
 
     .divider {
       width: 60px;
-      height
+      height: 1px;
+      background: var(--accent);
+      margin: 0 auto 40px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 10px;
+    }
+
+    .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .message {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 40px 20px;
+      }
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p class="subtitle">Ci sposiamo</p>
+    <img src="Matrimonio.png" alt="Alessia e Luigi" class="hero-photo" />
+    <h1>Alessia &amp; Luigi</h1>
+    <p class="date-location">12 Settembre 2027 · Chiesa di San Terenziano al monte</p>
+
+    <div class="divider"></div>
+
+    <section class="countdown" id="countdown" aria-label="Conto alla rovescia al matrimonio">
+      <div class="box">
+        <div class="number" id="days">0</div>
+        <div class="label">Giorni</div>
+      </div>
+      <div class="box">
+        <div class="number" id="hours">00</div>
+        <div class="label">Ore</div>
+      </div>
+      <div class="box">
+        <div class="number" id="minutes">00</div>
+        <div class="label">Minuti</div>
+      </div>
+      <div class="box">
+        <div class="number" id="seconds">00</div>
+        <div class="label">Secondi</div>
+      </div>
+    </section>
+
+    <p class="message" id="message">Non vediamo l'ora di festeggiare insieme a voi.</p>
+  </main>
+
+  <script>
+    const weddingDate = new Date("2027-09-12T00:00:00+02:00").getTime();
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const messageEl = document.getElementById("message");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        daysEl.textContent = "0";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        messageEl.textContent = "Oggi è il grande giorno! Benvenuti al nostro matrimonio.";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = days;
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
